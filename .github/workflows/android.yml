@@ -1,7 +1,8 @@
 name: Neo Launcher CI
 on:
+  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, glass-icons ]
   pull_request:
     branches: [ main ]
 
