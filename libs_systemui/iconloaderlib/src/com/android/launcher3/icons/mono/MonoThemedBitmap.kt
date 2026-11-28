@@ -21,7 +21,7 @@ import android.graphics.Bitmap
 import android.graphics.LinearGradient
 import android.graphics.Shader.TileMode.CLAMP
 import android.util.Log
-import androidx.annotation.VisibleForTesting
+import androidx.annotation.VisibleForTestingimport androidx.core.graphics.ColorUtils
 import com.android.launcher3.Flags
 import com.android.launcher3.icons.BitmapInfo
 import com.android.launcher3.icons.ClockDrawableWrapper.ClockAnimationInfo
@@ -37,7 +37,9 @@ class MonoThemedBitmap(
 ) : ThemedBitmap {
 
     override fun newDelegateFactory(info: BitmapInfo, context: Context): DelegateFactory =
-        getUpdatedColors(context).let { ThemedIconInfo(mono, it[0], it[1]) }
+    getUpdatedColors(context).let {
+        ThemedIconInfo(mono, ColorUtils.setAlphaComponent(it[0], 90), it[1])
+    }
 
     override fun serialize(): ByteArray {
         val expectedSize = mono.width * mono.height
