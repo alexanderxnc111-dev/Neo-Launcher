@@ -19,7 +19,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.ColorFilter
-import android.graphics.Paintimport android.graphics.LinearGradient
+import android.graphics.LinearGradient
+import android.graphics.Paint
 import android.graphics.Shader
 import android.graphics.Rect
 import androidx.core.graphics.BlendModeColorFilterCompat
@@ -49,8 +50,8 @@ class ThemedIconDelegate(
     private val monoFilter =
         BlendModeColorFilterCompat.createBlendModeColorFilterCompat(colorFg, BlendModeCompat.SRC_IN)
     private val monoPaint =
-        Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { colorFilter = monoFilter }
-    private val shapeBounds =private val glassPaint = Paint(Paint.ANTI_ALIAS_FLAG) Rect(0, 0, bitmapInfo.icon.width, bitmapInfo.icon.height)
+            private val shapeBounds = Rect(0, 0, bitmapInfo.icon.width, bitmapInfo.icon.height)
+    private val glassPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     init {
         paint.color = colorBg
