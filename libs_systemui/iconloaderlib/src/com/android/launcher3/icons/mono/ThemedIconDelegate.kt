@@ -19,7 +19,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.ColorFilter
-import android.graphics.Paint
+import android.graphics.Paintimport android.graphics.LinearGradient
+import android.graphics.Shader
 import android.graphics.Rect
 import androidx.core.graphics.BlendModeColorFilterCompat
 import androidx.core.graphics.BlendModeCompat
@@ -49,7 +50,7 @@ class ThemedIconDelegate(
         BlendModeColorFilterCompat.createBlendModeColorFilterCompat(colorFg, BlendModeCompat.SRC_IN)
     private val monoPaint =
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { colorFilter = monoFilter }
-    private val shapeBounds = Rect(0, 0, bitmapInfo.icon.width, bitmapInfo.icon.height)
+    private val shapeBounds =private val glassPaint = Paint(Paint.ANTI_ALIAS_FLAG) Rect(0, 0, bitmapInfo.icon.width, bitmapInfo.icon.height)
 
     init {
         paint.color = colorBg
@@ -62,12 +63,31 @@ class ThemedIconDelegate(
         bounds: Rect,
         paint: Paint,
     ) {
-        canvas.drawBitmap(iconShape.shadowLayer, null, bounds, paint)
+      canvas.resizeToContentSize(bounds, iconShape.pathSize.toFloat()) {
+    clipPath(iconShape.path)
+    drawPaint(paint)
 
-        canvas.resizeToContentSize(bounds, iconShape.pathSize.toFloat()) {
-            clipPath(iconShape.path)
-            drawPaint(paint)
-            drawBitmap(monoIcon, null, shapeBounds, monoPaint)
+    // Efecto cristal
+    val ps = iconShape.pathSize.toFloat()
+    glassPaint.style = Paint.Style.FILL
+    glassPaint.shader = LinearGradient(
+        0f, 0f, ps, ps,
+        intArrayOf(0x55FFFFFF, 0x00FFFFFF, 0x22FFFFFF),
+        null, Shader.TileMode.CLAMP
+    )
+    drawPath(iconShape.path, glassPaint)
+
+    glassPaint.style = Paint.Style.STROKE
+    glassPaint.strokeWidth = ps * 0.03f
+    glassPaint.shader = LinearGradient(
+        0f, 0f, ps, ps,
+        intArrayOf(0xAAFFFFFF.toInt(), 0x11FFFFFF, 0x66FFFFFF),
+        null, Shader.TileMode.CLAMP
+    )
+    drawPath(iconShape.path, glassPaint)
+
+    drawBitmap(monoIcon, null, shapeBounds, monoPaint)
+      }  
         }
     }
 
